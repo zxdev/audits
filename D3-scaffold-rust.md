@@ -1,4 +1,4 @@
-# Prompt — scaffold a Rust repo (house skeleton)
+# Prompt — scaffold a Rust repo (zxdev skeleton)
 
 Bring the repository in the **current working directory** into conformance with the Rust skeleton below. This is
 [D3](D3-scaffold.md) for Rust: it states only what differs. Read D3 as well, and follow these sections of it as

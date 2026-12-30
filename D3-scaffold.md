@@ -1,8 +1,8 @@
-# Prompt — scaffold a Go repo (house skeleton)
+# Prompt — scaffold a Go repo (zxdev skeleton)
 
 For a Rust repo, start from [D3 for Rust](D3-scaffold-rust.md), which builds on this page.
 
-Bring the repository in the **current working directory** into conformance with the house Go skeleton below.
+Bring the repository in the **current working directory** into conformance with the zxdev Go skeleton below.
 Create anything missing; never overwrite existing content, extend it. When done, print a tree of what now
 exists and a short **created vs. already-present** list so the change is auditable.
 

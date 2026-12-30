@@ -1,6 +1,6 @@
 # Audit suite
 
-The house prompts for designing a repo, building it cleanly and then auditing it: the **design set** (D0–D3), the **build set** (B0–B2), the **audit
+The zxdev approach to designing a repo, building it cleanly and then auditing it, written as prompts: the **design set** (D0–D3), the **build set** (B0–B2), the **audit
 set** (A0–A8), and the **lifecycle set** (L1–L4), plus the agents and reasoning manuals they use. Report-only
 review, adversarial verification, fixes under a gate. The torture chamber (A1) is still the centre of it.
 

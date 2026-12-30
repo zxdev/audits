@@ -1,6 +1,6 @@
-# Prompt — scope document (house style)
+# Prompt — scope document (zxdev style)
 
-Produce a **scope document** in the house style: the design that precedes a repo or a
+Produce a **scope document** in the zxdev style: the design that precedes a repo or a
 feature, specifying the **smallest real capability** and — just as load-bearing — the
 **boundary** of what it refuses to do. A scope is not a spec of everything it could be; it is a
 spec of the one thing it *is*, the things it deliberately *is not*, and how it composes with
@@ -25,18 +25,18 @@ Four one-liners, settled before prose:
 
 - **The one capability.** State it in a single sentence. If it needs an "and", you have two
   scopes — split, and scope the dominant one (note the other).
-- **The boundary** — half of a house scope. Name what it *refuses* to do: network-free,
+- **The boundary** — half of the scope. Name what it *refuses* to do: network-free,
   deterministic, side-effect-free, no resolution / no scoring / no enrichment, a pure function.
   Embedded data is a small table, **not a third-party dependency**. A scope is defined as much
   by its no's as its yes's — lead the boundary hard.
 - **Its place in the family.** What `<SIBLINGS>` it counters or complements, what gap it fills,
-  and the **symmetry**: name what *consumes* it and what it *consumes*. In this house that is
+  and the **symmetry**: name what *consumes* it and what it *consumes*. In zxdev repos that is
   usually explicit (generate ↔ detect; producer ↔ consumer) — a detector scope names the
   generator it detects, and vice-versa, so the pairing is a build contract, not an afterthought.
 - **Naming.** Working name + 2–3 alternatives + a one-line rationale. Close with
   "Named + scoped `<date>`".
 
-## 1. The house shape — the section skeleton
+## 1. The shape — the section skeleton
 
 Fill this in; drop `API`/`Core` for a composition (use an integration table), keep everything
 else:
@@ -61,7 +61,7 @@ data is embedded, not a dep.>
 ## Consumers + wiring       # table: who uses it, how
 ## Tests / fuzz / bench     # table/golden + differential round-trip vs a sibling + fuzz
 ## Guarantees              # each a sentence a test could falsify, with its operator signal
-## Sequencing               # build order, standalone-ness, the house skeleton
+## Sequencing               # build order, standalone-ness, the repo skeleton
 ```
 
 ## 2. What it is / Where it fits — the lead
@@ -82,7 +82,7 @@ name it and hand it to a consumer — that refusal is the scope's spine.
 ## 4. API — the smallest real capability
 
 Go signatures, in a code block. Rules: operate on the **caller-normalised** unit
-(the house convention — the caller lowercases/strips/normalises first); expose the *smallest*
+(the zxdev convention — the caller lowercases/strips/normalises first); expose the *smallest*
 surface that is actually useful (a `Do(x)` plus a `DoWith(x, Options)` for
 selection/caller-data, mirroring `Permute`/`PermuteWith`); push caller-supplied data (wordlists, TLDs) into `Options`, ship none of it.
 Every type earns its place — if you can't name a consumer for it, cut it.
@@ -104,7 +104,7 @@ an "out" with no rationale is a decision not yet made.
 - **Consumers + wiring** — a table: each consumer, its use, the one-line wiring. If nothing
   consumes it, it should not be built.
 - **Tests / fuzz / bench** — table/golden vectors for the core; a **differential / round-trip**
-  against the paired sibling (the house signature: generate → detect, or two libraries that
+  against the paired sibling (the zxdev signature: generate → detect, or two libraries that
   must agree byte-for-byte); a fuzz target for every parser / trust boundary (never panics,
   output bounded); a bench at representative sizes. Name the *payoff* test explicitly, and the failure variants each
   test must cover or the standard matrix ([B1 §5](B1-build-prompt-template.md#5-test-clauses-and-the-failure-variant-matrix)).
@@ -114,10 +114,10 @@ an "out" with no rationale is a decision not yet made.
   prompt quotes this table ([B1 §4](B1-build-prompt-template.md#4-guarantees-and-their-tests)) and A5 and A7 audit against it, so a
   promise left out here is a promise nobody checks.
 
-## 8. Sequencing + house conventions
+## 8. Sequencing + repo conventions
 
 Where it sits in the build order, whether it is standalone (no consumers needed to land it), and
-the house skeleton facts, stated plainly and taken from [scaffold](D3-scaffold.md) (shown for Go; a Rust unit takes them
+the zxdev skeleton facts, stated plainly and taken from [scaffold](D3-scaffold.md) (shown for Go; a Rust unit takes them
 from [D3 for Rust](D3-scaffold-rust.md)): module
 `github.com/<ORG>/<NAME>`, a flat root package that is the library (`pkg/` only as it outgrows
 one package), `app/<NAME>` CLI, `GOWORK=off GOPRIVATE=github.com/<ORG>`, standard-library-only /

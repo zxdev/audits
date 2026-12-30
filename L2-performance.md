@@ -46,7 +46,7 @@ Rank by profile share × frequency ÷ code added. Work the top of the list until
 
 ## 3. The allocation playbook
 
-Check each hot site against this list, in rough order of how often it pays in house code. Each item is a
+Check each hot site against this list, in rough order of how often it pays in practice. Each item is a
 hypothesis until benchstat confirms it.
 
 **Size it once.**
@@ -71,7 +71,7 @@ hypothesis until benchstat confirms it.
 
 **Keep values off the heap.**
 - Return structs by value rather than pointers to locals; small fixed arrays (`[16]byte`) instead of slices
-  for fixed-size keys (house precedent: the 16-byte address key).
+  for fixed-size keys (for example a 16-byte address key).
 - Interface boxing allocates for most non-pointer values: avoid passing hot values through `any`,
   `fmt`, `errors.New` built per call (use sentinel errors), or `sort.Slice` (use `slices.SortFunc`).
 - Closures that capture variables and escape move those variables to the heap; in a hot loop, pass values as

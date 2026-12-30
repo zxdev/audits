@@ -49,4 +49,5 @@ those. For files in any other language, also read that language's part: [Go](man
 - Adding, renaming or removing a file: update the tables in [README.md](README.md), and this file if it is listed.
 - Agent changes go in a new `-v2` file; the original stays, because older prompts use it.
 - Keep it general: no private repo names, organisation names, hosts or personal paths. Use `<ORG>` and `<AUDITS>`.
+  The one name used is zxdev, for the style itself ("the zxdev skeleton"); do not write "house style".
 - No attribution lines in files or commit messages.

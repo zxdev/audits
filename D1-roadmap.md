@@ -1,6 +1,6 @@
-# Prompt — roadmap document (house style)
+# Prompt — roadmap document (zxdev style)
 
-Produce a **roadmap document** in the house style: the plan *across* an area over time —
+Produce a **roadmap document** in the zxdev style: the plan *across* an area over time —
 what exists, what's missing, what to build next and why, in what order, and how the pieces
 compose. A roadmap is breadth + sequence + rationale; it **spawns scopes** (one per buildable
 item) and links down to them. Its home matches its span: one system's roadmap is
@@ -55,7 +55,7 @@ This table is the roadmap's spine: it turns "things we want" into "things of a k
 
 ## 4. Strategy — the governing principle
 
-State the principle that decides **build vs. compose**. The house one: *small single-capability
+State the principle that decides **build vs. compose**. The zxdev one: *small single-capability
 zero-dependency libraries, composed at the consumer* — so the answer to "we miss X" is usually a
 second narrow lib wired alongside, not a bigger existing one. Name your principle explicitly;
 every ranking and phase below should be derivable from it.
@@ -63,7 +63,7 @@ every ranking and phase below should be derivable from it.
 ## 5. The work — ranked, with the paired concern
 
 The buildable items, **ranked by value × dependency**, recommendation-first (say what to build,
-not a menu). For this house, carry the **symmetry**: name each item's counterpart — a generator
+not a menu). Carry the **symmetry**: name each item's counterpart — a generator
 names the detector that recovers its output, a producer names its consumer — so the pairing is a
 build contract, not an afterthought. A `diff/`-style round-trip per pair is the coverage ledger.
 

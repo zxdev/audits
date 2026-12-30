@@ -13,7 +13,7 @@ suite itself. Work out which before you start.
 | audit an existing repo | [A0](A0-audit-planner.md) first, always; it decides which passes run |
 | a quick read of an unfamiliar repo | [A1](A1-torture-chamber.md) with `<MODE>=quick` |
 | plan something new | [D0](D0-interview.md) interview, then [D1](D1-roadmap.md) or [D2](D2-scope.md) |
-| scaffold a Go repo | [D3](D3-scaffold.md) |
+| scaffold a repo | [D3](D3-scaffold.md) for Go, [D3 for Rust](D3-scaffold-rust.md) |
 | write or review a build prompt | [B1](B1-build-prompt-template.md) to write, [B0](B0-build-prompt-review.md) to review |
 | cut a release | [L4](L4-release.md) |
 | anything else, or who owns a concern | [README](README.md) |

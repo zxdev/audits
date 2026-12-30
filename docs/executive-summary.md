@@ -6,7 +6,7 @@ out whether that code is any good.
 
 | | |
 |---|---|
-| **What it is** | Markdown files: 20 prompts, 5 current agent definitions, manuals for 5 languages, shared rules |
+| **What it is** | Markdown files: 21 prompts, 5 current agent definitions, manuals for 5 languages, shared rules |
 | **Runs on** | Claude Code; other agents that read Markdown can follow the prompts, but not the automatic parts |
 | **Languages** | Go in depth; Rust, Swift, Python and TypeScript have commands, checks and manuals |
 | **Installs** | Nothing required. The agents and manuals are copied into place if you want them |
@@ -59,7 +59,7 @@ Small, low-risk projects take a shorter route, and a quick read-only mode exists
 - No complete run of this version, from plan to release, is recorded here yet.
 - The time targets and limits are starting estimates, to be corrected after the first real runs.
 - Go is the most developed. The passes name Go commands, and other languages use an equivalents table.
-- The project skeleton prompt creates Go projects only.
+- The project skeleton prompts cover Go and Rust only.
 
 ## Risks
 

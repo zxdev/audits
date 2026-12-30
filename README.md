@@ -22,7 +22,7 @@ Two goals pull against each other here, and the suite is shaped by both:
 | Design | [D0](D0-interview.md) interview | one question at a time, develops a roadmap or scope with you; interactive, outside the budgets |
 | | [D1](D1-roadmap.md) roadmap | the plan across an area: base, gap matrix, classification, phased order; commissions scopes and issues |
 | | [D2](D2-scope.md) scope | one buildable unit: capability, boundary, API, tests, **guarantees with operator signals** (B1 quotes them) |
-| | [D3](D3-scaffold.md) scaffold | the repo skeleton: layout, `hack/gate.sh` (conventions §7), labels, docs as headings only |
+| | [D3](D3-scaffold.md) scaffold | the repo skeleton: layout, `hack/gate.sh` (conventions §7), labels, docs as headings only; Go, with a [Rust version](D3-scaffold-rust.md) |
 | Build | [B0](B0-build-prompt-review.md) build-prompt review | reviews a build prompt before it runs: contradictions, guesses, untestable rules, oversized gates |
 | | [B1](B1-build-prompt-template.md) build-prompt template | how to write one: guarantees table, failure-variant matrix, lifecycle matrix, docs-with-code, gates of ≤ 10 criteria |
 | | [B2](B2-gate-review.md) gate review | fresh agents review each phase's diff at its gate: docs, least-code, correctness, spec; spot re-run of claimed numbers |

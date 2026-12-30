@@ -117,7 +117,8 @@ an "out" with no rationale is a decision not yet made.
 ## 8. Sequencing + house conventions
 
 Where it sits in the build order, whether it is standalone (no consumers needed to land it), and
-the house skeleton facts, stated plainly and taken from [scaffold](D3-scaffold.md): module
+the house skeleton facts, stated plainly and taken from [scaffold](D3-scaffold.md) (shown for Go; a Rust unit takes them
+from [D3 for Rust](D3-scaffold-rust.md)): module
 `github.com/<ORG>/<NAME>`, a flat root package that is the library (`pkg/` only as it outgrows
 one package), `app/<NAME>` CLI, `GOWORK=off GOPRIVATE=github.com/<ORG>`, standard-library-only /
 zero-dependency, `docs/` + `example/`, **v0.1.0 start (never past v0)**, and **no `LICENSE` while

@@ -166,12 +166,13 @@ Run ~/audits/A1-torture-chamber.md with <MODE>=quick on this repo.
 | Step | Say this, in a new session |
 |---|---|
 | Talk the idea through | `Run ~/audits/D0-interview.md. I want to scope: <one line>.` |
-| Create the skeleton (Go only) | `Run ~/audits/D3-scaffold.md in this directory.` |
+| Create the skeleton: Go | `Run ~/audits/D3-scaffold.md in this directory.` |
+| Create the skeleton: Rust | `Run ~/audits/D3-scaffold-rust.md in this directory.` |
 | Write the build prompt | `Write a build prompt from docs/design/scope.md using ~/audits/B1-build-prompt-template.md.` |
 | Check it before building | `Run ~/audits/B0-build-prompt-review.md on <path to the build prompt>.` |
 | Build | give the finished build prompt to a new session |
 
-D3 installs the Go manual itself, as `.claude/CLAUDE.md`, so skip the project setup above.
+Either skeleton installs its language's manual itself, as `.claude/CLAUDE.md`, so skip the project setup above.
 
 ## Update or remove
 

@@ -1,5 +1,7 @@
 # Prompt — scaffold a Go repo (house skeleton)
 
+For a Rust repo, start from [D3 for Rust](D3-scaffold-rust.md), which builds on this page.
+
 Bring the repository in the **current working directory** into conformance with the house Go skeleton below.
 Create anything missing; never overwrite existing content, extend it. When done, print a tree of what now
 exists and a short **created vs. already-present** list so the change is auditable.
@@ -70,8 +72,8 @@ and runs the installer. Invocation `build/<name> [--cli|--server] [user@host]`; 
 
 ## .claude/CLAUDE.md (copy, don't author)
 
-A copy of [manuals/claude-code-reasoning-go.md](manuals/claude-code-reasoning-go.md) (this prompt scaffolds Go; a Rust repo
-takes [manuals/claude-code-reasoning-rust.md](manuals/claude-code-reasoning-rust.md), any other language the
+A copy of [manuals/claude-code-reasoning-go.md](manuals/claude-code-reasoning-go.md) (this prompt scaffolds Go; [D3 for Rust](D3-scaffold-rust.md)
+takes the Rust manual, and any other language the
 language-neutral [manuals/claude-code-reasoning.md](manuals/claude-code-reasoning.md) plus its part from `manuals/lang/`), unless
 `.claude/CLAUDE.md` already exists, in which case leave it untouched. Fill in only the marked **Context** sentence
 for this repo; no other edits, no summarising. `.claude` is

@@ -35,7 +35,7 @@ the code.
 
 ## What it actually is
 
-A folder of Markdown. Twenty prompts, a handful of agent definitions, some language manuals and two pages of
+A folder of Markdown. Twenty-one prompts, a handful of agent definitions, some language manuals and two pages of
 shared rules, which an AI coding agent such as Claude Code reads and carries out on *another* repository. There
 is nothing to install and nothing running in the background. The prompts cover the whole life of a project:
 interviewing you about the idea, scoping it, writing the build instructions, reviewing each phase, auditing the

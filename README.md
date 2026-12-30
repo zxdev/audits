@@ -4,6 +4,9 @@ The house prompts for designing a repo, building it cleanly and then auditing it
 set** (A0–A8), and the **lifecycle set** (L1–L4), plus the agents and reasoning manuals they use. Report-only
 review, adversarial verification, fixes under a gate. The torture chamber (A1) is still the centre of it.
 
+New here? Start with the [introduction](docs/introduction.md), then the [executive summary](docs/executive-summary.md)
+or the [architecture](docs/architecture.md).
+
 Two goals pull against each other here, and the suite is shaped by both:
 
 - **Complete**: every risk class a repo can have is owned by exactly one pass, and a run says what it did

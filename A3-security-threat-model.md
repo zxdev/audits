@@ -21,6 +21,7 @@ Write the model first; every finding hangs off it.
 
 ## 1. Lenses (one fresh agent per adversary position)
 
+Each is an [`audit-lens`](agents/audit-lens.md) agent.
 At tier M up to three lenses; at L up to four (tier S has no trust boundary by definition, so A3 runs there
 only if A0 overrides, with one lens). Each lens takes one position,
 the model, and the code, and asks for every boundary that position reaches (STRIDE-lite), with `file:line`:

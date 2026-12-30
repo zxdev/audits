@@ -17,7 +17,7 @@ decisions). Placeholders and budget: [conventions §1–2](conventions.md#1-plac
 
 ## Phase 1 — Two lenses (fresh agents, concurrent)
 
-Each lens gets the prompt and its read-first documents, nothing else, and returns candidates in the
+Each lens is an [`audit-lens`](agents/audit-lens.md) agent. It gets the prompt and its read-first documents, nothing else, and returns candidates in the
 [finding form](conventions.md#4-the-finding-form-and-verdicts).
 
 **Lens 1 — consistency and ambiguity.**

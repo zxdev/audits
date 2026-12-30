@@ -55,7 +55,9 @@ number for one repo and must say why.
 | any other pass | 1 / 8 / 1.5 h | 3 / 15 / 3 h | 4 / 25 / 4.5 h |
 | B2 (per phase) | 1 / 5 / 30 min | 2 / 8 / 45 min | 3 / 12 / 1 h |
 
-**What a lens is, per pass** (each lens is one fresh agent; the cap above limits how many):
+**What a lens is, per pass** (each lens is one fresh [`audit-lens`](agents/audit-lens.md) agent, unless the pass
+names another; the cap above limits how many). Give it the pass's text for that lens, its shards, an ID start and
+the candidate cap:
 
 | Pass | Split by |
 |---|---|

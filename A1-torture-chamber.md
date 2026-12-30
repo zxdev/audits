@@ -22,7 +22,7 @@ non-test LOC per shard actually read later, for the coverage statement.
 
 ## 1. The lenses (concurrent, report-only)
 
-Each lens is a fresh agent with the repo path, `<WHAT>`, its shards, and the carry-forward list. It verifies
+Each lens is a fresh [`audit-lens`](agents/audit-lens.md) agent (A+B uses `least-code`) with the repo path, `<WHAT>`, its shards, and the carry-forward list. It verifies
 every claim against the code (no claim from memory of the stack), edits nothing, and returns at most 15
 candidates per shard in the [finding form](conventions.md#4-the-finding-form-and-verdicts), ranked.
 

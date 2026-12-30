@@ -136,6 +136,7 @@ fresh session; issues are drafted, not filed; nothing is pushed or tagged ([conv
 | File | Status | Used by |
 |---|---|---|
 | [agents/least-code.md](agents/least-code.md) | v1 | A1-A+B, B2, A7, A8, L2, every fix |
+| [agents/audit-lens.md](agents/audit-lens.md) | new | every finding lens in A1-C, A1-D, A3–A7 and B0: read-only, one lens per agent, standard finding form, coverage statement |
 | [agents/audit-skeptic.md](agents/audit-skeptic.md) | v1 | superseded by v2 in this suite; kept for older prompts |
 | [agents/audit-fixer.md](agents/audit-fixer.md) | v1 | superseded by v2 in this suite; kept for older prompts |
 | [agents/audit-skeptic-v2.md](agents/audit-skeptic-v2.md) | new | every skeptic: fixed verdict format, tool-call budget, batch mode for LOW, lens mode |

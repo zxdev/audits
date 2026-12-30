@@ -72,7 +72,7 @@ and runs the installer. Invocation `build/<name> [--cli|--server] [user@host]`; 
 
 A copy of [manuals/claude-code-reasoning-go.md](manuals/claude-code-reasoning-go.md) (this prompt scaffolds Go; a Rust repo
 takes [manuals/claude-code-reasoning-rust.md](manuals/claude-code-reasoning-rust.md), any other language the
-language-neutral [manuals/claude-code-reasoning.md](manuals/claude-code-reasoning.md)), unless
+language-neutral [manuals/claude-code-reasoning.md](manuals/claude-code-reasoning.md) plus its part from `manuals/lang/`), unless
 `.claude/CLAUDE.md` already exists, in which case leave it untouched. Fill in only the marked **Context** sentence
 for this repo; no other edits, no summarising. `.claude` is
 gitignored, so the copy stays local.

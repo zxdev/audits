@@ -37,7 +37,7 @@ Two goals pull against each other here, and the suite is shaped by both:
 | | [L3b](L3b-cluster-topology.md) cluster topology | `<REPO>` as a real multi-process deployment: kills, partitions, real disks |
 | | [L4](L4-release.md) release | pre-flight, tag, notes, reproducible build, notices, going public, publish and verify |
 | Shared | [conventions.md](conventions.md) | placeholders, tiers and budgets, run folder, finding form, skeptic economy, fixing, **the gate**, issues, sessions |
-| | [toolchains.md](toolchains.md) | the command for each capability: Go, Rust, shell, CI |
+| | [toolchains.md](toolchains.md) | the command for each capability: Go, Rust, Swift, Python, TypeScript, shell, CI |
 | | [AGENTS.md](AGENTS.md) | the entry point for an AI agent: which file to read for which task, and the rules for editing the suite |
 
 The design set (D0–D3) comes before the build set: **roadmap → scope → scaffold → build prompt (B1) → B0 → build**. Each
@@ -145,12 +145,30 @@ fresh session; issues are drafted, not filed; nothing is pushed or tagged ([conv
 | [manuals/claude-code-reasoning-go.md](manuals/claude-code-reasoning-go.md) | v1 | the Go coding manual: execution-based verification plus a Go risk ledger; copied into a Go repo's `.claude/CLAUDE.md` |
 | [manuals/claude-code-reasoning-rust.md](manuals/claude-code-reasoning-rust.md) | new | the Rust coding manual: what still goes wrong after it compiles; copied into a Rust repo's `.claude/CLAUDE.md` |
 | [manuals/claude-code-reasoning.md](manuals/claude-code-reasoning.md) | new | the same pipeline, language-neutral: for a repo in any other language, or as an account-wide default |
+| [manuals/lang/swift.md](manuals/lang/swift.md) · [python.md](manuals/lang/python.md) · [typescript.md](manuals/lang/typescript.md) | new | language parts: only the traps, checks and tells of one language, loaded when a matching file is opened |
 | [manuals/claude-reasoning.md](manuals/claude-reasoning.md) | v1 | the conversational reasoning manual (no repo or shell assumed): design interviews, analysis |
 
 The manuals need no v2: the audit-specific discipline (refute by default, budgets, coverage statements) lives in
 conventions and the agents, where it applies only to audit work. The agents follow the owner's model split:
 Sonnet for lenses, skeptics, fixers and the gate reviewer; the reasoning model orchestrates. To use the new
 agents as typed subagents, copy them into `~/.claude/agents/` (or a repo's `.claude/agents/`).
+
+### Installing a manual, including in a repo with several languages
+
+The method is the same in every language, so load it once: **one main manual, plus a part for each other language.**
+
+| Repo | `.claude/CLAUDE.md` (always loaded) | `.claude/rules/` (loaded when needed) |
+|---|---|---|
+| mainly Go | `claude-code-reasoning-go.md` | the `lang/` part for each other language |
+| mainly Rust | `claude-code-reasoning-rust.md` | the `lang/` part for each other language |
+| anything else | `claude-code-reasoning.md` | the `lang/` part for each language used |
+
+Never load two main manuals: they repeat each other. Each part starts with a `paths:` list, and Claude Code loads
+it when it opens a matching file with its read, write or edit tools. Copy the files rather than linking them:
+Claude Code does not load a part through a link that points outside the repo. To have the parts in every project,
+put them in `~/.claude/rules/` instead. Other agents may ignore `paths:`; tell them which part to read.
+(How Claude Code loads these files is *reported*, from its [memory docs](https://code.claude.com/docs/en/memory). To
+check a repo, open a matching file and ask which rules are loaded.)
 
 ## Follow-ups
 

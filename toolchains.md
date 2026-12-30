@@ -1,7 +1,7 @@
 # Toolchains — the command for each capability
 
 A pass names a capability ("run the fuzz targets", "profile allocations"); this page gives the command, for
-[Go](#go) and [Rust](#rust); the [shell, CI and container](#shell-ci-containers) rows apply to every repo. The gate
+[Go](#go), [Rust](#rust), [Swift](#swift), [Python](#python) and [TypeScript](#typescript); the [shell, CI and container](#shell-ci-containers) rows apply to every repo. The gate
 itself is [conventions §7](conventions.md#7-the-gate). A stack not listed here: write its rows into the A0
 plan, the same capabilities, with the source of each command (*reported*).
 
@@ -83,6 +83,70 @@ installed tool and were not run here (*reported*, from each tool's docs).
 | mutation | hand mutants on a **copy** (A8 gives the procedure); `cargo mutants` † is an owner decision |
 | what a published crate contains | `cargo package --list` |
 | reproducible build | `cargo build --release --locked` in two clean checkouts, compare `shasum -a 256`; add `RUSTFLAGS="--remap-path-prefix=$PWD=/src --remap-path-prefix=$HOME/.cargo=/cargo --remap-path-prefix=$(rustc --print sysroot)=/rust"` to keep local paths out of the binary |
+
+## Swift
+
+Everything here ships with Xcode. For an Xcode project, replace `swift build` and `swift test` with
+`xcodebuild build` and `xcodebuild test`, plus `-scheme` and `-destination` (not run here).
+
+| Capability | Command |
+|---|---|
+| list non-test source with LOC (A0 shards) | `git ls-files '*.swift' ':(exclude,glob)**/Tests/**' \| xargs wc -l` |
+| targets, tools version | `swift package describe` |
+| dependency graph | `swift package show-dependencies`; read `Package.resolved` for the pinned versions |
+| build from the pinned versions | `swift build --force-resolved-versions` |
+| format · warnings as errors | `swift format lint --strict -r Sources Tests` · `swift build -Xswiftc -warnings-as-errors` |
+| test · list · one test | `swift test` · `swift test list` · `swift test --filter <name>` |
+| release-mode test | `swift test -c release --scratch-path .build-rel` |
+| data races | `swift test --sanitize=thread --scratch-path .build-tsan`; at compile time, `-Xswiftc -strict-concurrency=complete` warns in language mode 5 |
+| coverage | `swift test --enable-code-coverage`, then `swift test --show-codecov-path` for the JSON |
+| leaks | `leaks <pid>` on a running app; in a test, a `weak` reference that must be nil afterwards |
+| exported API diff | `swift package diagnose-api-breaking-changes <last-tag>` |
+| vulnerabilities | no standard tool: check each dependency's advisories by hand |
+| lines changed since a commit | `git diff --numstat <BASE>..HEAD -- '*.swift' \| awk '{s+=$1+$2} END {print s}'` |
+
+## Python
+
+Run inside the repo's own environment; never install into the system Python or another project's virtualenv.
+With `uv`, prefix commands with `uv run`. `ruff`, `mypy`, `pyright`, `pytest`, `coverage`, `pip-audit` and
+`vulture` are packages; one the repo does not already use goes in a throwaway environment, not in its requirements.
+
+| Capability | Command |
+|---|---|
+| list non-test source with LOC (A0 shards) | `git ls-files '*.py' ':(exclude,glob)**/tests/**' ':(exclude,glob)**/test_*.py' \| xargs wc -l` |
+| lint · format | `ruff check .` · `ruff format --check .` |
+| audit lints | `ruff check --select B,BLE,S,ASYNC,DTZ,RUF006,PLW1510 .` |
+| types | `mypy .` or `pyright`; `mypy --strict` also reports the functions whose bodies it skipped |
+| test, with leaks and lost coroutines failing | `python -X dev -m pytest -W error` |
+| list tests · one test | `python -m pytest --collect-only -q` · `python -m pytest -k <name>` |
+| coverage | `coverage run -m pytest` · `coverage report` |
+| unused code | `vulture .` (a list of leads: it cannot see dynamic use) |
+| every file parses | `python -m compileall -q .` (does not run or import anything) |
+| installed packages, conflicts | `python -m pip list` · `python -m pip check` |
+| vulnerabilities | `pip-audit -r requirements.txt`, or `pip-audit` for the active environment |
+| CPU profile | `python -m cProfile -s cumtime <script.py>` |
+| microbenchmark | `python -m timeit -s '<setup>' '<statement>'` |
+| lines changed since a commit | `git diff --numstat <BASE>..HEAD -- '*.py' \| awk '{s+=$1+$2} END {print s}'` |
+
+## TypeScript
+
+Shown for `npm`; use the package manager whose lock file is in the repo. Add `--ignore-scripts` when installing
+code you have not read.
+
+| Capability | Command |
+|---|---|
+| list non-test source with LOC (A0 shards) | `git ls-files '*.ts' '*.tsx' ':(exclude,glob)**/*.test.*' ':(exclude,glob)**/*.spec.*' \| xargs wc -l` |
+| install exactly what is locked | `npm ci` |
+| types | `npx tsc --noEmit`; stricter for an audit: add `--noUncheckedIndexedAccess --exactOptionalPropertyTypes` |
+| lint | `npx eslint . --max-warnings 0`; for an audit, typescript-eslint's `recommendedTypeChecked` config, which finds floating promises |
+| format | `npx prettier --check .` |
+| test | `npm test`, or `npx vitest run`; vitest does not check types |
+| dependency graph, shipped only | `npm ls --omit=dev --all`; direct only: `npm ls --omit=dev --depth 0` |
+| packages that run code on install | `npm query ':attr(scripts,[postinstall])'` |
+| vulnerabilities | `npm audit --omit=dev`; matches versions, does not show whether the code is reachable |
+| what a published package contains | `npm pack --dry-run` |
+| CPU profile (Node) | `node --cpu-prof <file.js>`, then open the `.cpuprofile` in browser dev tools |
+| lines changed since a commit | `git diff --numstat <BASE>..HEAD -- '*.ts' '*.tsx' \| awk '{s+=$1+$2} END {print s}'` |
 
 ## Shell, CI, containers
 

@@ -208,7 +208,8 @@ Passes that fix (A1, A6's goldens, A7 phase 4, A8's tests, L1, L2) follow these 
   commits onto the wave branch one at a time. Fixers run in parallel only on disjoint files.
 - **Fast gate per commit, full gate per batch.** Each fix commit passes the fast gate (`gofmt -l`, `go vet`,
   `go build ./...`, `go test -race -count=1` on the touched packages and their in-repo importers; Rust: `cargo fmt --all --check`, then
-  `cargo clippy` and `cargo test`, both `--locked`, with `-p` for each touched crate and its in-repo dependents). The full
+  `cargo clippy` and `cargo test`, both `--locked`, with `-p` for each touched crate and its in-repo dependents; other stacks: the format,
+  lint, type and test lines of their list, narrowed to what the fix touched). The full
   gate ([§7](#7-the-gate)) runs on the wave branch after every 10 cherry-picks and at the end of the pass; a red
   full gate is bisected over that batch and the culprit reverted.
 - **Verification of a fix:** a mechanical fix (doc, simplify, dedup) is verified by the gate. A
@@ -258,6 +259,38 @@ cargo +nightly miri test --workspace --locked            # only if the repo has 
 `--locked` fails if `Cargo.lock` is out of date. Where features exclude each other, replace `--all-features` with
 the combinations CI builds.
 
+**Swift** (a Swift package; an Xcode project runs the same steps through `xcodebuild` with its scheme)
+
+```sh
+swift format lint --strict -r Sources Tests      # only if the repo uses swift-format
+swift build --force-resolved-versions -Xswiftc -warnings-as-errors
+swift test
+swift test -c release --scratch-path .build-rel  # release: assert is gone, code is optimised
+swift test --sanitize=thread --scratch-path .build-tsan   # only if the repo has concurrent code
+```
+
+**Python** (in the repo's own environment)
+
+```sh
+ruff format --check .
+ruff check .
+mypy .                                 # or pyright, whichever the repo uses
+python -X dev -m pytest -W error       # unclosed files and un-awaited coroutines fail
+```
+
+**TypeScript** (with the package manager whose lock file is in the repo)
+
+```sh
+npm ci
+npx tsc --noEmit                       # bundlers and test runners do not check types
+npx eslint . --max-warnings 0
+npx prettier --check .                 # only if the repo uses prettier
+npm test
+npm run build                          # only if the repo has a build
+```
+
+A repo with several languages runs the list for each one it changed, and every list before a release.
+
 Tool versions: the ones the repo pins (in `hack/gate.sh` or CI) win; otherwise `@latest`, with the version
 recorded in the run header. A gate that fails with no change in the repo is a tooling event, not a finding.
 **Nested modules** (a directory with its own `go.mod`, or a crate outside the Cargo workspace such as `fuzz/`:
@@ -268,7 +301,7 @@ Extended gate, run by A1 phase 4, L4's pre-flight, and any pass that changed a p
 - any golden / differential / conformance suite, byte-for-byte;
 - the fuzz targets, 30 s each within the 10-minute pass total ([§2](#2-tiers-budgets-and-stop-rules) rule 5),
   using the per-target command in [toolchains](toolchains.md);
-- `govulncheck ./...` (Rust: `cargo audit`).
+- `govulncheck ./...` (Rust: `cargo audit`; Python: `pip-audit`; TypeScript: `npm audit --omit=dev`).
 
 Other stacks: build the same list from [toolchains.md](toolchains.md) and record it in the A0 plan. A fix that cannot pass the gate is
 reverted, not shipped.

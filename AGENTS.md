@@ -22,7 +22,9 @@ Each pass needs three files: the pass, [conventions.md](conventions.md) (placeho
 the gate) and the target's stack in [toolchains.md](toolchains.md). Do not load the whole suite.
 
 For the target's language, follow the matching manual: [Go](manuals/claude-code-reasoning-go.md),
-[Rust](manuals/claude-code-reasoning-rust.md), or [any other](manuals/claude-code-reasoning.md).
+[Rust](manuals/claude-code-reasoning-rust.md), or [any other](manuals/claude-code-reasoning.md). Read only one of
+those. For Swift, Python or TypeScript files, also read that language's part: [Swift](manuals/lang/swift.md),
+[Python](manuals/lang/python.md), [TypeScript](manuals/lang/typescript.md).
 
 ## Running a pass
 

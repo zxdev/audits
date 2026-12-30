@@ -8,6 +8,8 @@ review, adversarial verification, fixes under a gate. The torture chamber (A1) i
 
 New here? Start with the [introduction](docs/introduction.md). To use it, follow the [user guide](docs/userguide.md).
 There is also an [executive summary](docs/executive-summary.md) and an [architecture](docs/architecture.md) page.
+To see what the method finds on real code, and what it costs, read the [quill](docs/case-study-quill.md) and
+[keystore](docs/case-study-keystore.md) case studies.
 
 Two goals pull against each other here, and the suite is shaped by both:
 

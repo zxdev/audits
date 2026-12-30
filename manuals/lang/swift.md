@@ -31,7 +31,7 @@ Spend here, the compiler does not:
 ## Verify
 
 - `swift build`, and read every warning. `swift test`, then `swift test -c release`: `assert` and optimisation differ.
-- `swift test --sanitize=thread --scratch-path .build-tsan` for anything concurrent, above all in language mode 5. It sees only the paths the tests run.
+- `swift test --sanitize=thread --scratch-path .build/tsan` for anything concurrent, above all in language mode 5. It sees only the paths the tests run.
 - Leaks: assert in a test that a `weak` reference is nil after the owner goes away; on a running app, `leaks <pid>` or Instruments.
 - JSON, tested with `JSONDecoder`: unknown keys are ignored, `1.0` decodes as an `Int`, and for a duplicate key the **first** value wins. Most other parsers keep the last, so two services can read one message differently.
 - UI you did not run and look at is unverified; say so. A build is not a screenshot.

@@ -25,7 +25,8 @@ coverage ledger's gaps: a repo whose build left a complete suite gets a ledger a
 2. **Never weaken production code to make a test pass.** A test that passes only with a looser bound or a
    skipped check has found a bug or is wrong.
 3. **Deterministic, network-free, `-race`-clean.** No wall-clock reads, no ordering luck. Anything live or
-   long goes behind `//go:build integration` or a `testing.Short()` skip with a one-line reason.
+   long goes behind `//go:build integration` or a `testing.Short()` skip with a one-line reason (Swift: the
+   *opt-in test tier* row in [toolchains](toolchains.md#swift)).
 4. **Every test asserts real behaviour.** No snapshot of current output without the reason it is right.
    Table-driven with named cases.
 5. **Extend existing harnesses before building new ones.**

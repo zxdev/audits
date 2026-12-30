@@ -66,6 +66,14 @@ For a single-writer, multi-reader design (a log with readers in other processes)
 run with readers in separate processes, kill the writer mid-flush, and check every reader's view on a real
 filesystem matrix (at least the deployment filesystem plus one other).
 
+## One machine
+
+An app with a helper or daemon beside it shares state between processes too, but has no network to partition and
+nothing to scale. Do phases 0–2 and 4 only, as a subprocess harness inside [L1](L1-test-harden.md): start both, kill
+each in turn, leave stale sockets and lock files behind, run two copies against one data folder, and run an old
+helper against a new app if helpers outlive an upgrade. Isolate the home folder first
+([conventions §5](conventions.md#5-skeptic-economy)).
+
 ## Output
 
 The harness (bring-up and teardown, committed); `<RUN>/topology-integration.md`: conventions header, what the

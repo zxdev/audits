@@ -15,7 +15,8 @@ Many repos have already been through the torture chamber or other passes. Before
 1. **Find them.** `ls docs/audits/`, and `grep -ril -e 'torture' -e 'adversarial' -e 'REFUTED' docs/audits/`.
    Legacy flat files (`audit-findings.md`, `test-ledger.md`, `threat-model.md`, `security-review.md`,
    `supply-chain.md`, `verification-optimization.md`, …) and dated run folders both count. Also
-   `docs/gates/` (a build's gate reports and `b2-tally.md`) and the build prompt's guarantees table.
+   `docs/gates/` (a build's gate reports and `b2-tally.md`) and the build prompt's guarantees table. Commits
+   that say "review fixes" are not a record: they are leads, with nothing to carry forward.
 2. **Fix each record's baseline commit.** The commit the record names as audited; else the commit that
    last changed the record, `git log -1 --format=%H -- <file>`, labelled *inferred* (a record is usually
    committed with or just after its fixes, so this is close to the audited tree, not exact).
@@ -23,10 +24,11 @@ Many repos have already been through the torture chamber or other passes. Before
    and deliberately-not-changed items (listed in every filled prompt as *do not re-raise without new
    grounds*); what the record says it did not read (those areas get first claim on lenses).
 4. **Decide scope per pass.** A pass with a prior record runs **diff-scoped** from its baseline, unless one
-   of these holds, checked with the [toolchains](toolchains.md#go) rows: the non-test lines changed since are
-   more than 40 % of today's non-test LOC; the `go` line in `go.mod` at the baseline is an older minor than
-   today's; or the record has no skeptic stage (no `REFUTED` or `skeptic` anywhere in it: a plain read is not
-   a torture chamber). Then it runs full, with the reason in the plan.
+   of these holds, checked with the [toolchains](toolchains.md) rows: the non-test lines changed since are
+   more than 40 % of today's non-test LOC; the language version the repo declares (`go.mod`'s `go` line,
+   `Cargo.toml`'s edition, `Package.swift`'s tools version) was older at the baseline than it is
+   today; or the record has no skeptic stage (no `REFUTED` or `skeptic` anywhere in it: a plain read is not a
+   torture chamber). Then it runs full, with the reason in the plan.
 5. **Never move or rewrite a legacy record** ([conventions §3](conventions.md#3-the-run-folder-and-the-report)).
    Start the run index `docs/audits/README.md` if it does not exist, with one line per legacy record.
 
@@ -36,8 +38,8 @@ One table, every row with its evidence (a command and its output, or a file:line
 
 | Aspect | Find out |
 |---|---|
-| Stacks | `go.mod`, `Cargo.toml`, scripts, workflows, Dockerfiles |
-| Size | non-test LOC per package ([toolchains](toolchains.md#go)) |
+| Stacks | `go.mod`, `Cargo.toml`, `Package.swift` or an Xcode project, `pyproject.toml`, `package.json`, scripts, workflows, Dockerfiles |
+| Size | non-test LOC per package, scripts included ([toolchains](toolchains.md)) |
 | Processes | one binary, a library, a daemon, several cooperating processes, a cluster |
 | Trust boundaries | listeners, file inputs from others, CLI/env input, IPC, outbound calls whose answers are trusted |
 | Encoded artifacts | wire frames, on-disk records, caches, checkpoints, stored hashes, placement hashes |
@@ -45,7 +47,7 @@ One table, every row with its evidence (a command and its output, or a file:line
 | External systems | services, feeds, registries it talks to |
 | Distribution | module, binary release, container image, deployed service, nothing |
 | Visibility | private, public, going public |
-| Consumers | repos that import it or read its output (`grep -r '<module path>' <your repos>/*/go.mod`) |
+| Consumers | repos that import it or read its output (search your other repos' manifests for its module or package name, e.g. `grep -r '<module path>' <your repos>/*/go.mod`) |
 | Prior records | §1's list, with baselines |
 
 Then a short list of **unique aspects**: what about this repo would make a generic audit miss something
@@ -76,7 +78,7 @@ so in the coverage plan. An unassigned shard is a decision recorded here, not a 
 |---|---|---|
 | [A1](A1-torture-chamber.md) | always | diff-scoped per §1 |
 | [A3](A3-security-threat-model.md) | a trust boundary exists | one boundary (the network-facing one) |
-| [A4](A4-supply-chain.md) | always (a zero-dep module is a 10-minute run) | zero-dep: §1 assertion + govulncheck only |
+| [A4](A4-supply-chain.md) | always (a zero-dep module is a 10-minute run) | zero-dep: §1 assertion and §2 only |
 | [A5](A5-silent-degradation.md) | a stated guarantee exists | the guarantees in one doc |
 | [A6](A6-format-compatibility.md) | an encoded artifact outlives the process or crosses a version | goldens exist from the build: verify and mutation-check only |
 | [A7](A7-gap-audit.md) | a yardstick exists (scope, build prompt guarantees, release notes) | diff-scoped to the release |
@@ -84,7 +86,7 @@ so in the coverage plan. An unassigned shard is a decision recorded here, not a 
 | [L1](L1-test-harden.md) | always, scoped by what the coverage ledger lacks | the ledger only, if the build's suite is complete |
 | [L2](L2-performance.md) | a hot path or a stated performance budget exists | the top 3 benchmarks |
 | [L3](L3-live-integration.md) | it talks to an external system | one target |
-| [L3b](L3b-cluster-topology.md) | more than one process or node shares state | phases 0–2, 4, 5: bring-up, crash, partition |
+| [L3b](L3b-cluster-topology.md) | more than one process or node shares state | phases 0–2, 4, 5: bring-up, crash, partition; an app and its helper on one machine: [folded into L1](L3b-cluster-topology.md#one-machine) |
 | [L4](L4-release.md) | something is distributed | pre-flight only |
 
 A skip states what would have to be true for the pass to find something critical, and why that is ruled out.
@@ -96,7 +98,8 @@ passes, entry (what must be on `main` first), exit (what it hands on), the budge
 (or the plan's override), which report phases can run as parallel sessions, and whether it can run
 unattended (with the owner pre-approvals it needs: live targets and their pacing, credentials, spend).
 
-Tailor: **promote** a pass whose unique aspect is the repo's main risk; **merge** waves for a tier S repo
+Tailor: **promote** a pass whose unique aspect is the repo's main risk (when an external system *enforces* a
+stated guarantee, such as a sandbox, run L3 before A3 and A5, which need its answer); **merge** waves for a tier S repo
 (three sessions: A0 + A1 + A4 · L1 (+A8) · A7 + L4); **split** a wave that would fill a session's context.
 Sum the budgets and compare with the tier's whole-suite target; if it is over, cut lite runs before cutting
 passes, and say which.

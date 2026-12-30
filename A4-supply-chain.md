@@ -3,7 +3,9 @@
 What `<REPO>` pulls in, from where, under what licence, and whether any of it is reachable by a known
 vulnerability. Mostly mechanical: run it beside A1 in wave 1, and again, refreshed, in the release pre-flight
 (advisories are published after the first run). A stdlib-only module is a 10-minute run (§1 and §2 only).
-Commands in [toolchains](toolchains.md); budget the "any other pass" row, halved.
+Commands in [toolchains](toolchains.md); budget the "any other pass" row, halved. The commands named below are
+Go's; on another stack use its row for the same capability. Where the stack has no advisory tool (Swift), look up
+each linked package by hand and say so.
 
 ## 1. Module hygiene
 
@@ -39,6 +41,8 @@ embedded tables): data licences are the ones that bite. Note any third-party-der
 - Workflows: third-party actions pinned to a full SHA; `permissions:` least privilege; no secret echoed;
   `pull_request_target` absent or justified ([toolchains](toolchains.md#shell-ci-containers)).
 - Fetched binaries or scripts in build steps (`curl | sh`, downloaded tools): pinned by checksum or removed.
+- Dependencies that run code while building (Rust build scripts and proc macros, npm install scripts, Swift
+  plugins and macros) or ship a prebuilt binary: list them, and read what they run.
 - `.gitignore` / `.dockerignore` keep secrets and large trees out of any build context.
 
 ## Output

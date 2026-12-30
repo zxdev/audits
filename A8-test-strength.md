@@ -38,7 +38,8 @@ one-line reason; claiming equivalence is a judgment a skeptic may check.
 ## 2. Run
 
 Store each mutant as a patch (`mutants/M<n>.patch`, made with `git diff` after editing the line in the
-worktree, then `git checkout -- .`). For each: apply, run the package tests with a timeout of three times the
+worktree, then `git checkout -- .`). The loop below is Go's; [Swift's](toolchains.md#swift) is in toolchains, and other
+stacks put their one-package test command in it. For each: apply, run the package tests with a timeout of three times the
 package's normal test time, record **killed** (a test failed or the test timeout fired) or **survived**, revert.
 In the worktree:
 
@@ -55,7 +56,7 @@ Add `-race` for concurrent code and the crash-simulation or golden suites that c
 mutant that does not build shows as `killed`: check each killed mutant's output once for a build error and
 rewrite those.
 
-Score = killed / (killed + survived), per target package. Report the number; there is no house threshold
+Score = killed / (killed + survived), per target package. Report the number; there is no set threshold
 yet. The survivors are the result.
 
 ## 3. Act on the survivors

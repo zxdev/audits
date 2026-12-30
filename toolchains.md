@@ -91,19 +91,44 @@ Everything here ships with Xcode. For an Xcode project, replace `swift build` an
 
 | Capability | Command |
 |---|---|
-| list non-test source with LOC (A0 shards) | `git ls-files '*.swift' ':(exclude,glob)**/Tests/**' \| xargs wc -l` |
+| list non-test source with LOC (A0 shards) | `git ls-files '*.swift' ':(exclude,glob)**/Tests/**' ':(exclude,glob)**/Package.swift' \| xargs wc -l` |
 | targets, tools version | `swift package describe` |
-| dependency graph | `swift package show-dependencies`; read `Package.resolved` for the pinned versions |
+| dependency graph | `swift package show-dependencies`; read `Package.resolved` for the pinned versions, which can include packages that are never linked |
+| zero-dep assertion | `swift package show-dependencies --format json \| jq '.dependencies \| length'` prints 0 |
+| packages linked directly | `swift package describe --type json \| jq -r '.targets[] \| select(.type != "test") \| .product_dependencies[]?' \| sort -u` |
+| code that runs at build time, and binaries | after a build: `grep -nE '\.(plugin\|macro\|binaryTarget)\(' Package.swift .build/checkouts/*/Package.swift`, then read each one |
+| licences | after a build, read `.build/checkouts/*/LICENSE*` for each linked package; also search its source for adapted code with its own notice |
 | build from the pinned versions | `swift build --force-resolved-versions` |
 | format · warnings as errors | `swift format lint --strict -r Sources Tests` · `swift build -Xswiftc -warnings-as-errors` |
 | test · list · one test | `swift test` · `swift test list` · `swift test --filter <name>` |
-| release-mode test | `swift test -c release --scratch-path .build-rel` |
-| data races | `swift test --sanitize=thread --scratch-path .build-tsan`; at compile time, `-Xswiftc -strict-concurrency=complete` warns in language mode 5 |
+| release-mode test | `swift test -c release --scratch-path .build/rel` (inside `.build`, so the usual ignore rule covers it) |
+| data races | `swift test --sanitize=thread --scratch-path .build/tsan`; at compile time, `-Xswiftc -strict-concurrency=complete` warns in language mode 5 |
 | coverage | `swift test --enable-code-coverage`, then `swift test --show-codecov-path` for the JSON |
 | leaks | `leaks <pid>` on a running app; in a test, a `weak` reference that must be nil afterwards |
+| isolated home | `d=$(mktemp -d); CFFIXED_USER_HOME=$d HOME=$d <program or swift test>`. `HOME` alone moves only `getenv("HOME")`; `CFFIXED_USER_HOME` moves `NSHomeDirectory`, `~`, `FileManager` and Application Support. **Neither moves `UserDefaults`**, which still writes the real `~/Library/Preferences`: use a separate suite. With `HOME` moved no default keychain is found, so do not rely on Keychain code there |
+| opt-in test tier (L1, L3) | `@Suite(.enabled(if: ProcessInfo.processInfo.environment["<PROJECT>_LIVE"] == "1", "set <PROJECT>_LIVE=1"))`; Swift Testing reports the rest as skipped |
+| unused code | the compiler does not report it. Leads, one name per line: `git grep -hoE '(func\|var\|let\|class\|struct\|enum) +[A-Za-z_][A-Za-z0-9_]*' -- 'Sources/*.swift' \| awk '{print $2}' \| sort -u`, then keep each name that `git grep -how <name> -- '*.swift'` finds once. It misses unused overloads and names reused elsewhere; `periphery scan` is a third-party tool (reported, not run here) |
+| fuzz | Xcode's Swift rejects `-sanitize=fuzzer`; use a table test over malformed, truncated and random inputs with a fixed seed |
+| mutation | hand mutants on a **copy**, with the loop below |
 | exported API diff | `swift package diagnose-api-breaking-changes <last-tag>` |
 | vulnerabilities | no standard tool: check each dependency's advisories by hand |
 | lines changed since a commit | `git diff --numstat <BASE>..HEAD -- '*.swift' \| awk '{s+=$1+$2} END {print s}'` |
+| tools version at a commit | `git show <BASE>:Package.swift \| head -1` |
+
+The A8 loop for Swift. It builds first, so a mutant that does not compile is not counted as killed. The `pkill`
+is needed because a timeout stops `swift test` but not the helper process that runs the tests; the pattern
+matches only processes started from this copy. `<seconds>` is three times the normal test time.
+
+```sh
+for p in mutants/M*.patch; do
+  git apply "$p" || { echo "$p does-not-apply"; continue; }
+  if ! swift build --build-tests >/dev/null 2>&1; then r=does-not-build
+  elif perl -e 'alarm shift; exec @ARGV' <seconds> swift test --skip-build --filter <Tests> >/dev/null 2>&1; then r=survived
+  else r=killed; pkill -f "$(pwd -P)/.build/"; fi
+  echo "$(basename "$p" .patch) $r" >> results.txt
+  git checkout -- .
+done
+```
 
 ## Python
 
@@ -152,6 +177,8 @@ code you have not read.
 
 | Capability | Command |
 |---|---|
+| isolated home | `HOME=$(mktemp -d) <program>` moves the home that Go, Rust, Python and shell programs see (Node too, not run here); a Mac app needs [Swift's row](#swift) as well |
+| list scripts with LOC (A0 shards) | `git ls-files '*.sh' \| xargs wc -l`; scripts that delete, install or sign belong in a shard like any other code |
 | shell scripts | `shellcheck` on every `*.sh` and every `run:` block extracted from workflows |
 | workflows | `actionlint`; every third-party action pinned to a full commit SHA; `permissions:` set least-privilege at the top |
 | CI parity | the workflow runs [conventions §7](conventions.md#7-the-gate) with the same Go version as `go.mod` |

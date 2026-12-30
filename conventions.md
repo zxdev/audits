@@ -191,6 +191,13 @@ findings, not acted on) and listed in one issue, `type:audit`, for the next run 
 tree: `cp -R` or `git worktree add` into the session scratchpad. "Looks wrong" is a candidate; "here is the
 program that makes it misbehave" is a finding.
 
+**A copy isolates the source, not the machine.** A program started from a copy, or a test suite run there, still
+writes to the real home folder, preferences, keychain, sockets and running services. Before running one:
+(1) point its home at a fresh temporary folder, with the *isolated home* row in [toolchains](toolchains.md);
+(2) have it print the path it resolved, and check it; (3) list what the row says does **not** move, and either use
+the program's own seam for it (a separate preferences suite or service name) or ask the owner first. Repeat this
+rule in the prompt of every agent that runs code.
+
 **Cross-validation.** A finding two lenses surfaced independently is high-confidence and may skip to one
 skeptic regardless of severity.
 
@@ -265,8 +272,8 @@ the combinations CI builds.
 swift format lint --strict -r Sources Tests      # only if the repo uses swift-format
 swift build --force-resolved-versions -Xswiftc -warnings-as-errors
 swift test
-swift test -c release --scratch-path .build-rel  # release: assert is gone, code is optimised
-swift test --sanitize=thread --scratch-path .build-tsan   # only if the repo has concurrent code
+swift test -c release --scratch-path .build/rel  # release: assert is gone, code is optimised
+swift test --sanitize=thread --scratch-path .build/tsan   # only if the repo has concurrent code
 ```
 
 **Python** (in the repo's own environment)
@@ -301,7 +308,7 @@ Extended gate, run by A1 phase 4, L4's pre-flight, and any pass that changed a p
 - any golden / differential / conformance suite, byte-for-byte;
 - the fuzz targets, 30 s each within the 10-minute pass total ([§2](#2-tiers-budgets-and-stop-rules) rule 5),
   using the per-target command in [toolchains](toolchains.md);
-- `govulncheck ./...` (Rust: `cargo audit`; Python: `pip-audit`; TypeScript: `npm audit --omit=dev`).
+- `govulncheck ./...` (Rust: `cargo audit`; Python: `pip-audit`; TypeScript: `npm audit --omit=dev`; Swift: no tool, so by hand).
 
 Other stacks: build the same list from [toolchains.md](toolchains.md) and record it in the A0 plan. A fix that cannot pass the gate is
 reverted, not shipped.

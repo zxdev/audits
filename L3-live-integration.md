@@ -13,7 +13,8 @@ The tier then runs on a schedule in CI, outside the session.
 ## Rules
 
 1. **Doubly opt-in.** Every file carries `//go:build integration`; every test also `t.Skip`s unless
-   `<PROJECT>_LIVE=1`, and refuses `-short`. It must be impossible to run by accident.
+   `<PROJECT>_LIVE=1`, and refuses `-short`. A stack without build tags (Swift) keeps the tier in its own test
+   target, with every suite conditional on that variable ([toolchains](toolchains.md#swift)). It must be impossible to run by accident.
 2. **Politeness before coverage.** Low request rate, exponential backoff, serialised, a delay between calls.
    Never a load test of someone else's infrastructure. Pace per target, shuffle the
    order, and never loop one set. Rates and volumes are pre-approved

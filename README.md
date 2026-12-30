@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/images/header.jpg" width="100%" alt="zxdev/audits: code security, audits and system verification"></p>
+
 # Audit suite
 
 The zxdev approach to designing a repo, building it cleanly and then auditing it, written as prompts: the **design set** (D0–D3), the **build set** (B0–B2), the **audit

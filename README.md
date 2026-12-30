@@ -4,8 +4,8 @@ The house prompts for designing a repo, building it cleanly and then auditing it
 set** (A0–A8), and the **lifecycle set** (L1–L4), plus the agents and reasoning manuals they use. Report-only
 review, adversarial verification, fixes under a gate. The torture chamber (A1) is still the centre of it.
 
-New here? Start with the [introduction](docs/introduction.md), then the [executive summary](docs/executive-summary.md)
-or the [architecture](docs/architecture.md).
+New here? Start with the [introduction](docs/introduction.md). To use it, follow the [user guide](docs/userguide.md).
+There is also an [executive summary](docs/executive-summary.md) and an [architecture](docs/architecture.md) page.
 
 Two goals pull against each other here, and the suite is shaped by both:
 
@@ -160,7 +160,7 @@ agents as typed subagents, copy them into `~/.claude/agents/` (or a repo's `.cla
 
 The method is the same in every language, so load it once: **one main manual, plus a part for each other language.**
 
-| Repo | `.claude/CLAUDE.md` (always loaded) | `.claude/rules/` (loaded when needed) |
+| Repo | main manual, in `.claude/rules/manual.md` or `.claude/CLAUDE.md` (always loaded) | `.claude/rules/` (loaded when needed) |
 |---|---|---|
 | mainly Go | `claude-code-reasoning-go.md` | the `lang/` part for each other language |
 | mainly Rust | `claude-code-reasoning-rust.md` | the `lang/` part for each other language |
@@ -171,8 +171,9 @@ For example, a Go repo with some Rust takes the full Go manual and `lang/rust.md
 it when it opens a matching file with its read, write or edit tools. Copy the files rather than linking them:
 Claude Code does not load a part through a link that points outside the repo. To have the parts in every project,
 put them in `~/.claude/rules/` instead. Other agents may ignore `paths:`; tell them which part to read.
-(How Claude Code loads these files is *reported*, from its [memory docs](https://code.claude.com/docs/en/memory). To
-check a repo, open a matching file and ask which rules are loaded.)
+Step-by-step setup with examples is in the [user guide](docs/userguide.md). (On-demand loading was *verified* for all
+five parts from `~/.claude/rules/` on Claude Code 2.1.358; for a repo's own `.claude/rules/` it is *reported*, from the
+[memory docs](https://code.claude.com/docs/en/memory).)
 
 ## Follow-ups
 

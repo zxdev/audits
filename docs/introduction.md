@@ -63,5 +63,5 @@ Court is in session whenever you are.
 
 ---
 
-*Read next:* [Executive summary](executive-summary.md) · [Architecture](architecture.md) ·
+*Read next:* [Executive summary](executive-summary.md) · [User guide](userguide.md) · [Architecture](architecture.md) ·
 [All the prompts, and the order to run them](../README.md)

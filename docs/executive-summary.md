@@ -73,4 +73,4 @@ Small, low-risk projects take a shorter route, and a quick read-only mode exists
 Pick one small project you know well and run the planner, [A0](../A0-audit-planner.md). It only writes a plan. You
 approve or change that before anything else happens.
 
-*More:* [Introduction](introduction.md) · [Architecture](architecture.md) · [README](../README.md)
+*More:* [Introduction](introduction.md) · [User guide](userguide.md) · [Architecture](architecture.md) · [README](../README.md)

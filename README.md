@@ -71,7 +71,7 @@ security or durability code) · A7 + L4.
 
 ## Budgets and stop rules
 
-All in [conventions §2](conventions.md#2-tiers-budgets-and-stop-rules). In short: tier S ≤ 1 day, M ≤ 2,
+All in [conventions §2](conventions.md#2-tiers-budgets-and-stop-rules). In short: tier S ≤ 1 day (8 h), M ≤ 2,
 L ≤ 3 (agent wall-clock, owner waits excluded); a cap on lenses, skeptics and time per pass; one round per
 pass; a re-run only diff-scoped and only past a threshold; a budget hit ends the pass with a coverage statement
 and issues for what was not read; owner holds never block a wave. Every number is a starting value to

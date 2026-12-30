@@ -42,10 +42,11 @@ number for one repo and must say why.
 | Tier | Rule |
 |---|---|
 | **S** | ≤ 3k non-test LOC, no trust boundary, no persisted or wire format, one process |
-| **L** | any two of: > 20k non-test LOC; a trust boundary reachable from the network; a persisted or wire format; more than one process sharing state |
-| **M** | everything else |
+| **L** | any two of: > 20k non-test LOC; a trust boundary reachable from the network; a persisted or wire format; more than one process sharing state. **Under 10k non-test LOC, only if one of the two is the network boundary** |
+| **M** | everything else, so a small local app with a helper process and saved files is M |
 
 **Whole-suite target** (agent wall-clock, owner waits excluded): S ≤ 1 day, M ≤ 2 days, L ≤ 3 days.
+A **day** is 8 hours of agent time, here and wherever the suite says it: 8, 16 and 24 hours.
 
 **Per-pass caps** — auditor lenses / skeptic agents / wall-clock:
 

@@ -43,7 +43,7 @@ mixed with wrong ones, and no word on what was not looked at.
 
 ## Cost
 
-Targets are about one day of agent time for a small project, two for a medium one and three for a large one, not
+Targets are about one day (8 hours) of agent time for a small project, two for a medium one and three for a large one, not
 counting time spent waiting for you. It uses many agents, so token use is much higher than for a single review.
 Small, low-risk projects take a shorter route, and a quick read-only mode exists.
 

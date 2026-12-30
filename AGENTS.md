@@ -23,7 +23,8 @@ the gate) and the target's stack in [toolchains.md](toolchains.md). Do not load 
 
 For the target's language, follow the matching manual: [Go](manuals/claude-code-reasoning-go.md),
 [Rust](manuals/claude-code-reasoning-rust.md), or [any other](manuals/claude-code-reasoning.md). Read only one of
-those. For Swift, Python or TypeScript files, also read that language's part: [Swift](manuals/lang/swift.md),
+those. For files in any other language, also read that language's part: [Go](manuals/lang/go.md),
+[Rust](manuals/lang/rust.md), [Swift](manuals/lang/swift.md),
 [Python](manuals/lang/python.md), [TypeScript](manuals/lang/typescript.md).
 
 ## Running a pass

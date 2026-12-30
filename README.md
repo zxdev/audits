@@ -145,7 +145,7 @@ fresh session; issues are drafted, not filed; nothing is pushed or tagged ([conv
 | [manuals/claude-code-reasoning-go.md](manuals/claude-code-reasoning-go.md) | v1 | the Go coding manual: execution-based verification plus a Go risk ledger; copied into a Go repo's `.claude/CLAUDE.md` |
 | [manuals/claude-code-reasoning-rust.md](manuals/claude-code-reasoning-rust.md) | new | the Rust coding manual: what still goes wrong after it compiles; copied into a Rust repo's `.claude/CLAUDE.md` |
 | [manuals/claude-code-reasoning.md](manuals/claude-code-reasoning.md) | new | the same pipeline, language-neutral: for a repo in any other language, or as an account-wide default |
-| [manuals/lang/swift.md](manuals/lang/swift.md) · [python.md](manuals/lang/python.md) · [typescript.md](manuals/lang/typescript.md) | new | language parts: only the traps, checks and tells of one language, loaded when a matching file is opened |
+| [manuals/lang/go.md](manuals/lang/go.md) · [rust.md](manuals/lang/rust.md) · [swift.md](manuals/lang/swift.md) · [python.md](manuals/lang/python.md) · [typescript.md](manuals/lang/typescript.md) | new | language parts: only the traps, checks and tells of one language, loaded when a matching file is opened |
 | [manuals/claude-reasoning.md](manuals/claude-reasoning.md) | v1 | the conversational reasoning manual (no repo or shell assumed): design interviews, analysis |
 
 The manuals need no v2: the audit-specific discipline (refute by default, budgets, coverage statements) lives in
@@ -163,7 +163,8 @@ The method is the same in every language, so load it once: **one main manual, pl
 | mainly Rust | `claude-code-reasoning-rust.md` | the `lang/` part for each other language |
 | anything else | `claude-code-reasoning.md` | the `lang/` part for each language used |
 
-Never load two main manuals: they repeat each other. Each part starts with a `paths:` list, and Claude Code loads
+Never load two main manuals, or a language's full manual together with its own part: they repeat each other.
+For example, a Go repo with some Rust takes the full Go manual and `lang/rust.md`. Each part starts with a `paths:` list, and Claude Code loads
 it when it opens a matching file with its read, write or edit tools. Copy the files rather than linking them:
 Claude Code does not load a part through a link that points outside the repo. To have the parts in every project,
 put them in `~/.claude/rules/` instead. Other agents may ignore `paths:`; tell them which part to read.

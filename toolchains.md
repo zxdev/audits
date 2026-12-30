@@ -1,7 +1,7 @@
 # Toolchains — the command for each capability
 
-A pass names a capability ("run the fuzz targets", "profile allocations"); this page gives the command. Go is
-the house stack; Rust has rows so a Rust repo is not stranded; shell and CI rows apply to every repo. The gate
+A pass names a capability ("run the fuzz targets", "profile allocations"); this page gives the command, for
+[Go](#go) and [Rust](#rust); the [shell, CI and container](#shell-ci-containers) rows apply to every repo. The gate
 itself is [conventions §7](conventions.md#7-the-gate). A stack not listed here: write its rows into the A0
 plan, the same capabilities, with the source of each command (*reported*).
 
@@ -45,17 +45,44 @@ installed with `go install …@latest` into `GOBIN` (a version the repo pins in 
 
 ## Rust
 
+Run from the workspace root, with `--locked` so the committed `Cargo.lock` is what gets checked. `cargo clippy`
+and `cargo fmt` come with rustup. Miri, sanitizers, `cargo fuzz` and `-Z` flags need the nightly toolchain
+(`rustup +nightly component add miri rust-src`); the repo itself stays on stable. Rows marked † need a separately
+installed tool and were not run here (*reported*, from each tool's docs).
+
 | Capability | Command |
 |---|---|
-| format · lint | `cargo fmt --check` · `cargo clippy --all-targets -- -D warnings` |
-| build · test | `cargo build --locked` · `cargo test --locked` |
-| unused dependencies | `cargo +nightly udeps` (or `cargo machete`) |
-| vulnerabilities · licences | `cargo audit` · `cargo deny check` |
-| fuzz | `cargo +nightly fuzz run <target> -- -max_total_time=30` |
-| bench | `cargo bench` (criterion), compare saved baselines `--save-baseline` / `--baseline` |
-| unsafe / UB | `cargo +nightly miri test` on the crates with `unsafe` |
+| list non-test source with LOC (A0 shards) | `git ls-files '*.rs' ':(exclude,glob)**/tests/**' ':(exclude,glob)**/benches/**' \| xargs wc -l`; unit tests inside `src/` files are counted, so subtract `#[cfg(test)]` modules |
+| crates in the workspace | `cargo metadata --locked --no-deps --format-version 1 \| jq -r '.packages[].name'` |
+| dependency graph, direct vs indirect | `cargo tree --locked -e normal --depth 1` (direct) · `cargo tree --locked -e normal` (all) · `cargo tree --locked -d` (duplicate versions) |
+| why a crate or feature is on | `cargo tree --locked -e features -i <crate>` |
+| zero-dep assertion | `cargo tree --locked -e normal,build --prefix none` prints only the workspace's own crates |
+| code that runs at build time | `cargo tree --locked -e build`, then read each `build.rs` and proc macro |
+| lint and format | `cargo fmt --all --check` · `cargo clippy --workspace --all-targets --all-features --locked -- -D warnings` |
+| audit lints (off by default) | `cargo clippy --locked -- -W clippy::cast_possible_truncation -W clippy::let_underscore_must_use` |
+| build · test | `cargo build --locked` · `cargo test --workspace --locked`, then again with `--release`: overflow panics in debug and wraps in release |
+| one test, with output | `cargo test --locked <name> -- --nocapture` · list them: `cargo test --locked -- --list` |
+| dead code | the compiler's `dead_code` lint covers private items; for `pub` items not reachable outside the crate: `cargo rustc --locked --lib -- -W unreachable_pub` |
+| unused dependencies | recent cargo warns `unused dependency` in `cargo check` (seen on 1.100); on older versions `cargo machete` † or `cargo +nightly udeps` † |
+| vulnerabilities | `cargo audit` †; it matches versions and does not show whether the code is reachable, so trace that by hand |
+| licences | `cargo tree --locked -e normal --prefix none -f '{p} {l}' \| sort -u`; policy check: `cargo deny check` † |
+| unsafe / undefined behaviour | `cargo +nightly miri test --locked`; sees only the paths the tests run, and cannot run most FFI |
+| data races (only `unsafe` or FFI can cause them) | `RUSTFLAGS=-Zsanitizer=thread cargo +nightly test --lib -Zbuild-std --target <host-triple>`; `--lib`, because the doc-test step fails under it |
+| find `unsafe` | `git grep -nw unsafe -- '*.rs'` |
+| panics reachable from input | `cargo clippy --locked -- -W clippy::unwrap_used -W clippy::expect_used -W clippy::indexing_slicing`; then fuzz the parsers |
+| coverage | `cargo llvm-cov --locked --summary-only` |
+| fuzz | `cargo +nightly fuzz list` · `cargo +nightly fuzz run <target> -- -max_total_time=30` |
+| bench | `cargo bench`; with criterion, compare with `-- --save-baseline <name>` and `-- --baseline <name>` |
 | allocation count | a counting `#[global_allocator]` in a test, or `dhat` (owner decision: it is a dependency) |
-| API diff | `cargo semver-checks` |
+| type size and padding | `cargo +nightly rustc --locked --lib -- -Zprint-type-sizes` |
+| generated code (bounds checks, inlining) | `cargo rustc --locked --release --lib -- --emit asm`, then read the `.s` file under `target/release` |
+| exported API diff | `cargo semver-checks` † |
+| minimum Rust version | `cargo +<rust-version> check --workspace --locked` |
+| lines changed since a commit | `git diff --numstat <BASE>..HEAD -- '*.rs' \| awk '{s+=$1+$2} END {print s}'` |
+| Rust version at a commit | `git show <BASE>:Cargo.toml \| grep -E '^(edition\|rust-version)'` |
+| mutation | hand mutants on a **copy** (A8 gives the procedure); `cargo mutants` † is an owner decision |
+| what a published crate contains | `cargo package --list` |
+| reproducible build | `cargo build --release --locked` in two clean checkouts, compare `shasum -a 256`; add `RUSTFLAGS="--remap-path-prefix=$PWD=/src --remap-path-prefix=$HOME/.cargo=/cargo --remap-path-prefix=$(rustc --print sysroot)=/rust"` to keep local paths out of the binary |
 
 ## Shell, CI, containers
 

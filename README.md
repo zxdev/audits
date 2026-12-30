@@ -1,7 +1,7 @@
 # Audit suite
 
 The house prompts for designing a repo, building it cleanly and then auditing it: the **design set** (D0–D3), the **build set** (B0–B2), the **audit
-set** (A0–A8), and the **lifecycle set** (L1–L4), plus the agents and reasoning models they use. Report-only
+set** (A0–A8), and the **lifecycle set** (L1–L4), plus the agents and reasoning manuals they use. Report-only
 review, adversarial verification, fixes under a gate. The torture chamber (A1) is still the centre of it.
 
 Two goals pull against each other here, and the suite is shaped by both:
@@ -38,6 +38,7 @@ Two goals pull against each other here, and the suite is shaped by both:
 | | [L4](L4-release.md) release | pre-flight, tag, notes, reproducible build, notices, going public, publish and verify |
 | Shared | [conventions.md](conventions.md) | placeholders, tiers and budgets, run folder, finding form, skeptic economy, fixing, **the gate**, issues, sessions |
 | | [toolchains.md](toolchains.md) | the command for each capability: Go, Rust, shell, CI |
+| | [AGENTS.md](AGENTS.md) | the entry point for an AI agent: which file to read for which task, and the rules for editing the suite |
 
 The design set (D0–D3) comes before the build set: **roadmap → scope → scaffold → build prompt (B1) → B0 → build**. Each
 step's output is the next one's input: D2's guarantees table becomes B1 §4, D3's gate is conventions §7.
@@ -130,7 +131,7 @@ had no skeptic stage. Legacy files are never moved; new runs go in dated folders
 **Unattended**: the owner pre-approves live targets, credentials and spend in the A0 plan; each wave is still a
 fresh session; issues are drafted, not filed; nothing is pushed or tagged ([conventions §9](conventions.md#9-sessions-and-the-hand-off)).
 
-## Agents and models
+## Agents and manuals
 
 | File | Status | Used by |
 |---|---|---|
@@ -140,11 +141,12 @@ fresh session; issues are drafted, not filed; nothing is pushed or tagged ([conv
 | [agents/audit-skeptic-v2.md](agents/audit-skeptic-v2.md) | new | every skeptic: fixed verdict format, tool-call budget, batch mode for LOW, lens mode |
 | [agents/audit-fixer-v2.md](agents/audit-fixer-v2.md) | new | every fix: repo gate script, fails-before-fix test, least-code rung in the commit, format code refused |
 | [agents/gate-reviewer.md](agents/gate-reviewer.md) | new | B2: fresh-context diff review, capped |
-| [models/claude-code-reasoning-go.md](models/claude-code-reasoning-go.md) | v1 | the Go coding harness: execution-based verification plus a Go risk ledger; copied into a Go repo's `.claude/CLAUDE.md` |
-| [models/claude-code-reasoning.md](models/claude-code-reasoning.md) | new | the same pipeline, language-neutral: for a repo in any other language, or as an account-wide default |
-| [models/claude-reasoning.md](models/claude-reasoning.md) | v1 | the conversational reasoning harness (no repo or shell assumed): design interviews, analysis |
+| [manuals/claude-code-reasoning-go.md](manuals/claude-code-reasoning-go.md) | v1 | the Go coding manual: execution-based verification plus a Go risk ledger; copied into a Go repo's `.claude/CLAUDE.md` |
+| [manuals/claude-code-reasoning-rust.md](manuals/claude-code-reasoning-rust.md) | new | the Rust coding manual: what still goes wrong after it compiles; copied into a Rust repo's `.claude/CLAUDE.md` |
+| [manuals/claude-code-reasoning.md](manuals/claude-code-reasoning.md) | new | the same pipeline, language-neutral: for a repo in any other language, or as an account-wide default |
+| [manuals/claude-reasoning.md](manuals/claude-reasoning.md) | v1 | the conversational reasoning manual (no repo or shell assumed): design interviews, analysis |
 
-The models need no v2: the audit-specific discipline (refute by default, budgets, coverage statements) lives in
+The manuals need no v2: the audit-specific discipline (refute by default, budgets, coverage statements) lives in
 conventions and the agents, where it applies only to audit work. The agents follow the owner's model split:
 Sonnet for lenses, skeptics, fixers and the gate reviewer; the reasoning model orchestrates. To use the new
 agents as typed subagents, copy them into `~/.claude/agents/` (or a repo's `.claude/agents/`).

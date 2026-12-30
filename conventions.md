@@ -205,7 +205,8 @@ Passes that fix (A1, A6's goldens, A7 phase 4, A8's tests, L1, L2) follow these 
   own `git worktree` off the wave branch (`audit/<YYYY-MM-DD>-w<n>`); the main loop cherry-picks finished
   commits onto the wave branch one at a time. Fixers run in parallel only on disjoint files.
 - **Fast gate per commit, full gate per batch.** Each fix commit passes the fast gate (`gofmt -l`, `go vet`,
-  `go build ./...`, `go test -race -count=1` on the touched packages and their in-repo importers). The full
+  `go build ./...`, `go test -race -count=1` on the touched packages and their in-repo importers; Rust: `cargo fmt --all --check`, then
+  `cargo clippy` and `cargo test`, both `--locked`, with `-p` for each touched crate and its in-repo dependents). The full
   gate ([§7](#7-the-gate)) runs on the wave branch after every 10 cherry-picks and at the end of the pass; a red
   full gate is bisected over that batch and the culprit reverted.
 - **Verification of a fix:** a mechanical fix (doc, simplify, dedup) is verified by the gate. A
@@ -219,7 +220,12 @@ Passes that fix (A1, A6's goldens, A7 phase 4, A8's tests, L1, L2) follow these 
 ## 7. The gate
 
 The one copy. Every pass and every build prompt links here. A repo with `hack/gate.sh` runs that instead,
-provided it covers at least this list; if it does not, that is a finding.
+provided it covers at least the list for its stack; if it does not, that is a finding.
+
+The passes name the Go commands. In a repo on another stack, use the [toolchains](toolchains.md) row for the
+same capability.
+
+**Go**
 
 ```sh
 export GOWORK=off GOPRIVATE=github.com/<ORG>
@@ -234,19 +240,35 @@ go test -race -count=1 ./...
 go mod tidy -diff          # Go 1.23+; no diff
 ```
 
+**Rust** (from the workspace root)
+
+```sh
+cargo fmt --all --check
+cargo clippy --workspace --all-targets --all-features --locked -- -D warnings   # includes unused private code
+cargo check --workspace --locked --no-default-features   # only if the crate supports it
+cargo test --workspace --locked                          # debug: overflow panics
+cargo test --workspace --locked --release                # release: overflow wraps, debug_assert! is gone
+RUSTDOCFLAGS='-D warnings' cargo doc --workspace --locked --no-deps
+cargo +<rust-version> check --workspace --locked         # only if Cargo.toml declares rust-version
+cargo +nightly miri test --workspace --locked            # only if the repo has unsafe code
+```
+
+`--locked` fails if `Cargo.lock` is out of date. Where features exclude each other, replace `--all-features` with
+the combinations CI builds.
+
 Tool versions: the ones the repo pins (in `hack/gate.sh` or CI) win; otherwise `@latest`, with the version
 recorded in the run header. A gate that fails with no change in the repo is a tooling event, not a finding.
-**Nested modules** (a directory with its own `go.mod`: `bench/compat/`, `_ref/`, `example/`) are outside
-`./...`; run the gate from each one's directory as well.
+**Nested modules** (a directory with its own `go.mod`, or a crate outside the Cargo workspace such as `fuzz/`:
+`bench/compat/`, `_ref/`, `example/`) are outside these commands; run the gate from each one's directory as well.
 
 Extended gate, run by A1 phase 4, L4's pre-flight, and any pass that changed a parser or format:
 
 - any golden / differential / conformance suite, byte-for-byte;
 - the fuzz targets, 30 s each within the 10-minute pass total ([§2](#2-tiers-budgets-and-stop-rules) rule 5),
-  using the per-target command in [toolchains](toolchains.md#go);
-- `govulncheck ./...`.
+  using the per-target command in [toolchains](toolchains.md);
+- `govulncheck ./...` (Rust: `cargo audit`).
 
-Other stacks: [toolchains.md](toolchains.md) gives the equivalent rows. A fix that cannot pass the gate is
+Other stacks: build the same list from [toolchains.md](toolchains.md) and record it in the A0 plan. A fix that cannot pass the gate is
 reverted, not shipped.
 
 ## 8. Issues

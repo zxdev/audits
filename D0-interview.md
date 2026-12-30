@@ -5,7 +5,7 @@
 structured interview — Claude asks **one question at a time**, reflects your answer back,
 challenges anything vague, and only advances when the answer is concrete and testable. After the
 last section Claude drafts the doc from the captured answers for your review. Same spirit as the
-[reasoning harness](models/claude-reasoning.md), pointed at design elicitation.
+[reasoning manual](manuals/claude-reasoning.md), pointed at design elicitation.
 
 **The order it serves.** The design phase runs **roadmap → scope → scaffold**: first the *area*
 plan (many units), then a *scope* per ripe unit, then [scaffold](D3-scaffold.md) the repo. Interview

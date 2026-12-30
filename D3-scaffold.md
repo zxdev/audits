@@ -32,7 +32,7 @@ Create dirs that are missing; leave populated ones untouched.
 ├── go.mod / go.sum          # module <module>
 ├── README.md                # the index: positioning, data-flow sketch, grouped doc links, layout table, stage
 ├── .gitignore               # below
-├── .claude/CLAUDE.md        # copy of models/claude-code-reasoning-go.md, unless one exists; local, gitignored
+├── .claude/CLAUDE.md        # copy of manuals/claude-code-reasoning-go.md, unless one exists; local, gitignored
 ├── hack/gate.sh             # the commit gate: conventions §7, fail-closed
 ├── .github/
 │   ├── CODEOWNERS           # a real owner for the tree, sensitive paths to a required owner
@@ -70,8 +70,9 @@ and runs the installer. Invocation `build/<name> [--cli|--server] [user@host]`; 
 
 ## .claude/CLAUDE.md (copy, don't author)
 
-A copy of [models/claude-code-reasoning-go.md](models/claude-code-reasoning-go.md) (this prompt scaffolds Go; a repo in another
-language takes the language-neutral [models/claude-code-reasoning.md](models/claude-code-reasoning.md)), unless
+A copy of [manuals/claude-code-reasoning-go.md](manuals/claude-code-reasoning-go.md) (this prompt scaffolds Go; a Rust repo
+takes [manuals/claude-code-reasoning-rust.md](manuals/claude-code-reasoning-rust.md), any other language the
+language-neutral [manuals/claude-code-reasoning.md](manuals/claude-code-reasoning.md)), unless
 `.claude/CLAUDE.md` already exists, in which case leave it untouched. Fill in only the marked **Context** sentence
 for this repo; no other edits, no summarising. `.claude` is
 gitignored, so the copy stays local.

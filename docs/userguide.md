@@ -16,7 +16,7 @@ How to set up a project, and how to run your first audit. Commands are for macOS
 Get the suite, and tell your shell where it is. Put the `export` line in your `~/.zshrc` or `~/.bashrc` to keep it.
 
 ```sh
-git clone git@github.com:zxdev/audits.git ~/audits
+git clone https://github.com/zxdev/audits.git ~/audits
 export AUDITS=~/audits
 ```
 

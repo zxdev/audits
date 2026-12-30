@@ -183,4 +183,5 @@ five parts from `~/.claude/rules/` on Claude Code 2.1.358; for a repo's own `.cl
 
 ## Licence
 
-Apache License 2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE).
+Apache License 2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE). To report a security problem, see
+[SECURITY.md](SECURITY.md).
